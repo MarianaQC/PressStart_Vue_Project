@@ -1,35 +1,65 @@
 @import './base.css';
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+/* 🎮 ESTILO GLOBAL GAMER */
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.75)
+    ),
+    url("https://images.unsplash.com/photo-1605902711622-cfb43c4437d1");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
+/* Centrado total */
+.full-center {
+    min-height: 100vh;
     display: flex;
-    place-items: center;
-  }
+    align-items: center;
+    justify-content: center;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+/* Card gamer */
+.card-gamer {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Títulos */
+.title-gamer {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Botón PlayStation */
+.btn-play {
+    background: linear-gradient(135deg, #005eff, #003a99);
+    color: white;
+    border: none;
+}
+
+.btn-play:hover {
+    background: linear-gradient(135deg, #003a99, #001f66);
+    color: white;
+}
+
+/* Navbar gamer */
+.navbar-gamer {
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+}
+
+.navbar-gamer strong {
+    color: #4da3ff;
+}
+
+/* Cards galería */
+.game-card img {
+    height: 200px;
+    object-fit: cover;
 }

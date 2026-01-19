@@ -1,7 +1,6 @@
-import type {User} from "../models/User";
+import type { User } from "../models/User";
 
 export const users: User[] = [
-    { id:1, name:"pablo", email:"pab@riwi.io"},
-    { id:2, name:"miguel", email:"mig@riwi.io"},
-    { id:3, name:"angela", email:"angel@riwi.io"}
+    { id: 1, name: "admin", email: "admin@riwi.io", role: "Admin" },
+    { id: 2, name: "user", email: "user@riwi.io", role: "User" },
 ];

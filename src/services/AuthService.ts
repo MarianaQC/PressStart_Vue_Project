@@ -1,41 +1,77 @@
-import {users} from "./UserData";
-import type{User} from "../models/User";
+import type { User } from "../models/User";
+import { users as seedUsers } from "./UserData";
 
-export class AuthService{
+const USERS_KEY = "users";
+const SESSION_KEY = "session";
 
-    static login(name:string, email:string):User | null{
+function loadUsers(): User[] {
+    const raw = localStorage.getItem(USERS_KEY);
+    if (raw) return JSON.parse(raw);
 
-        const user = users.find(u=> u.name===name && u.email===email);
+    // Seed inicial (admin + user)
+    localStorage.setItem(USERS_KEY, JSON.stringify(seedUsers));
+    return [...seedUsers];
+}
 
-        if (!user) {
-            return null;
-        }
+function saveUsers(users: User[]) {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
 
-        localStorage.setItem("session", JSON.stringify(user));
+export class AuthService {
+    static login(name: string, email: string): User | null {
+        const users = loadUsers();
+        const n = name.trim().toLowerCase();
+        const e = email.trim().toLowerCase();
 
+        const user = users.find(
+            (u) => u.name.toLowerCase() === n && u.email === e
+        );
 
+        if (!user) return null;
+
+        localStorage.setItem(SESSION_KEY, JSON.stringify(user));
         return user;
     }
 
-    static register(name:string, email:string):User{
-        const exist = users.find(u=> u.email===email);
+    static register(name: string, email: string): User | null {
+        const users = loadUsers();
+        const n = name.trim();
+        const e = email.trim().toLowerCase();
 
-        if (exist) {
-            console.error("Ese usuario ya existe");
-        }
+        if (n.length < 2) return null;
+        if (!e.includes("@")) return null;
 
-        const newUser = {
-            id: users.length+1,
-            name,
-            email
-        }
+        const exists = users.some((u) => u.email === e);
+        if (exists) return null;
+
+        const nextId = users.length
+            ? Math.max(...users.map((u) => u.id)) + 1
+            : 1;
+
+        const newUser: User = {
+            id: nextId,
+            name: n,
+            email: e,
+            role: "User",
+        };
 
         users.push(newUser);
-        localStorage.setItem("session", JSON.stringify(newUser));
+        saveUsers(users);
 
+        localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
         return newUser;
-
-
     }
 
+    static getUsers(): User[] {
+        return loadUsers();
+    }
+
+    static getSession(): User | null {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+    }
+
+    static logout() {
+        localStorage.removeItem(SESSION_KEY);
+    }
 }
